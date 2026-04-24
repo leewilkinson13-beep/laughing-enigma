@@ -1,0 +1,429 @@
+/* ============================================================
+   PERSONAL WEBSITE — Lee Wilkinson MIoD
+   To change colours, edit the variables below.
+   ============================================================ */
+
+:root {
+  --navy:      #1a3a5c;
+  --accent:    #2e6da4;
+  --accent-light: #e8f0f8;
+  --bg:        #f4f6f8;
+  --white:     #ffffff;
+  --text:      #2d2d2d;
+  --text-muted:#5a6a7a;
+  --border:    #dde3ea;
+  --radius:    6px;
+  --shadow:    0 2px 12px rgba(0,0,0,0.07);
+}
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+img { display: block; max-width: 100%; }
+
+/* ── Layout helpers ── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section { padding: 64px 0; }
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 28px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--border);
+}
+
+/* ── Navigation ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--navy);
+  padding: 0 24px;
+}
+
+.nav-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.nav-name {
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: rgba(255,255,255,0.8);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: color 0.15s;
+}
+
+.nav-links a:hover {
+  color: var(--white);
+  text-decoration: none;
+}
+
+/* ── Hero ── */
+#hero {
+  background: var(--white);
+  padding: 60px 0 52px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+/* Photo placeholder */
+.photo-wrap {
+  flex-shrink: 0;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---- To add your photo: replace the .photo-placeholder div below with:
+        <img src="your-photo.jpg" alt="Lee Wilkinson" style="width:100%;height:100%;object-fit:cover;">
+   ---- */
+.photo-placeholder svg { opacity: 0.35; }
+.photo-placeholder span {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.3;
+  padding: 0 10px;
+}
+
+.hero-text {}
+
+.hero-name {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.15;
+}
+
+.hero-title {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 6px;
+  margin-bottom: 14px;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.hero-meta span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.hero-meta svg { flex-shrink: 0; }
+
+/* ── Metrics bar ── */
+#metrics {
+  padding: 0;
+  background: var(--navy);
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  text-align: center;
+}
+
+.metric {
+  padding: 22px 12px;
+  border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.metric:last-child { border-right: none; }
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 5px;
+}
+
+/* ── About ── */
+#about { background: var(--white); }
+
+.about-text p { margin-bottom: 16px; color: var(--text); font-size: 0.95rem; }
+.about-text p:last-child { margin-bottom: 0; }
+
+/* ── Competencies ── */
+#competencies { background: var(--bg); }
+
+.competencies-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.competency-tile {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  text-align: center;
+}
+
+.competency-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--accent);
+}
+
+.competency-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+/* ── Experience ── */
+#experience { background: var(--white); }
+
+.timeline { position: relative; }
+
+.company-block { margin-bottom: 36px; }
+.company-block:last-child { margin-bottom: 0; }
+
+.company-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.company-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--navy);
+}
+
+.company-years {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.company-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.roles { display: flex; flex-direction: column; gap: 14px; padding-left: 16px; border-left: 2px solid var(--border); }
+
+.role {}
+
+.role-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.role-title {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+.role-years {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.role-summary {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.role-bullets {
+  list-style: none;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.role-bullets li {
+  font-size: 0.84rem;
+  color: var(--text);
+  padding-left: 14px;
+  position: relative;
+}
+
+.role-bullets li::before {
+  content: '–';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* ── Education ── */
+#education { background: var(--bg); }
+
+.edu-list { display: flex; flex-direction: column; gap: 10px; }
+
+.edu-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.edu-qual { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+.edu-inst { font-size: 0.82rem; color: var(--text-muted); }
+
+/* ── Contact ── */
+#contact { background: var(--white); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.contact-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.contact-card svg { color: var(--accent); }
+
+.contact-type {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+  word-break: break-all;
+}
+
+.contact-card a { color: var(--navy); }
+.contact-card a:hover { color: var(--accent); text-decoration: none; }
+
+/* ── Footer ── */
+footer {
+  background: var(--navy);
+  color: rgba(255,255,255,0.5);
+  text-align: center;
+  padding: 20px 24px;
+  font-size: 0.78rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 680px) {
+  .hero-inner { flex-direction: column; text-align: center; }
+  .hero-meta { justify-content: center; }
+  .hero-name { font-size: 1.6rem; }
+
+  .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+  .metric:nth-child(3) { border-right: none; }
+  .metric:nth-child(4) { border-top: 1px solid rgba(255,255,255,0.1); }
+  .metric:nth-child(5) { border-top: 1px solid rgba(255,255,255,0.1); }
+
+  .competencies-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .contact-grid { grid-template-columns: 1fr; }
+
+  .nav-links { gap: 16px; }
+}
+
+@media (max-width: 420px) {
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .metric:nth-child(2) { border-right: none; }
+  .metric:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.1); border-right: 1px solid rgba(255,255,255,0.1); }
+  .metric:nth-child(5) { grid-column: span 2; border-right: none; }
+}
